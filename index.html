@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tharanya Pushparaj — Data Science Undergraduate</title>
+<meta name="description" content="Portfolio of Tharanya Pushparaj — Data Science undergraduate working across ML pipelines, MLOps, and hardware-software integration." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#050B14;
+    --bg-2:#081522;
+    --panel:#0D1D30;
+    --panel-hi:#12263C;
+    --line:rgba(41,182,246,0.20);
+    --copper:#29B6F6;
+    --teal:#22E6C8;
+    --text:#EDF3FA;
+    --text-dim:#8CA0B8;
+    --radius:12px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.65;overflow-x:hidden;}
+  ::selection{background:var(--copper);color:#050B14;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  .container{max-width:1140px;margin:0 auto;padding:0 32px;}
+  .section{padding:130px 0;position:relative;}
+  .stage-tag{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--copper);margin-bottom:16px;display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line);padding:5px 14px;border-radius:99px;background:rgba(41,182,246,0.08);
+  }
+  .stage-tag i{font-size:10px;}
+  .section-title{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-bottom:20px;letter-spacing:-0.01em;}
+  .section-sub{color:var(--text-dim);max-width:600px;margin-bottom:56px;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal-left.in{opacity:1;transform:translateX(0);}
+  .reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal-right.in{opacity:1;transform:translateX(0);}
+
+  /* progress + loader */
+  #progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--copper),var(--teal));width:0%;z-index:1000;}
+  #loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,visibility .5s ease;}
+  #loader.hide{opacity:0;visibility:hidden;}
+  .loader-line{display:flex;gap:6px;font-family:var(--font-mono);font-size:13px;color:var(--text-dim);}
+  .loader-dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--copper);margin:0 2px;animation:dotPulse 1s infinite ease-in-out;}
+  .loader-dots span:nth-child(2){animation-delay:.15s;}
+  .loader-dots span:nth-child(3){animation-delay:.3s;}
+  @keyframes dotPulse{0%,80%,100%{opacity:.25;}40%{opacity:1;}}
+
+  /* nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(11,15,20,0.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1140px;margin:0 auto;}
+  .logo{font-family:var(--font-mono);font-weight:700;font-size:14px;letter-spacing:0.05em;color:var(--text-dim);}
+  .logo b{color:var(--copper);}
+  .nav-links{display:flex;gap:8px;font-size:13px;font-family:var(--font-mono);}
+  .nav-links a{color:var(--text-dim);padding:8px 14px;border-radius:99px;transition:all .25s ease;}
+  .nav-links a.active,.nav-links a:hover{color:var(--text);background:var(--panel);}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;}
+  @media (max-width:920px){
+    .nav-links{position:fixed;top:60px;right:0;height:calc(100vh - 60px);width:220px;background:var(--bg-2);flex-direction:column;padding:28px;gap:6px;transform:translateX(100%);transition:transform .3s ease;border-left:1px solid var(--line);}
+    .nav-links.open{transform:translateX(0);}
+    .nav-toggle{display:block;}
+  }
+
+  /* hero + pipeline */
+  #home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:100px;}
+  .hero-top{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
+  @media (max-width:900px){.hero-top{grid-template-columns:1fr;text-align:center;}}
+  .hero-kicker{font-family:var(--font-mono);color:var(--teal);font-size:13px;margin-bottom:16px;letter-spacing:0.08em;}
+  .hero-name{font-family:var(--font-display);font-weight:700;font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.05;letter-spacing:-0.02em;margin-bottom:14px;}
+  .hero-role{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--text-dim);margin-bottom:22px;}
+  .hero-role strong{color:var(--text);font-weight:600;}
+  .hero-desc{max-width:520px;color:var(--text-dim);margin-bottom:32px;}
+  @media (max-width:900px){.hero-desc{margin-left:auto;margin-right:auto;}}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  @media (max-width:900px){.hero-actions{justify-content:center;}}
+
+  .btn{position:relative;overflow:hidden;padding:13px 26px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);}
+  .btn-primary{background:var(--copper);color:#050B14;border:1px solid var(--copper);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(41,182,246,0.45);}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--panel);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rippleAnim .6s linear;pointer-events:none;}
+  @keyframes rippleAnim{to{transform:scale(3);opacity:0;}}
+
+  /* smoky glow backdrop behind hero */
+  #home{position:relative;overflow:hidden;}
+  .smoke-glow{position:absolute;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none;}
+  .smoke-glow.one{width:520px;height:520px;background:radial-gradient(circle,rgba(41,182,246,0.35),transparent 70%);top:-120px;left:-140px;}
+  .smoke-glow.two{width:480px;height:480px;background:radial-gradient(circle,rgba(34,230,200,0.25),transparent 70%);bottom:-160px;right:-120px;}
+  .hero-top, .pipeline{position:relative;z-index:1;}
+
+  .hero-photo-wrap{position:relative;width:100%;max-width:340px;margin:0 auto;}
+  .hero-photo{
+    width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+    border:3px solid var(--bg);position:relative;background:var(--panel);
+    box-shadow:0 0 0 1px var(--line);
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+  .hero-photo-wrap::before{
+    content:'';position:absolute;inset:-14px;border-radius:50%;
+    border:1.5px solid rgba(41,182,246,0.35);
+  }
+  .hero-photo-wrap::after{
+    content:'';position:absolute;inset:-30px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--copper),transparent 35%,var(--teal),transparent 75%,var(--copper));
+    z-index:-1;animation:spin 7s linear infinite;opacity:0.65;filter:blur(2px);
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .photo-caption{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);text-align:center;margin-top:22px;letter-spacing:0.05em;}
+
+  /* pipeline diagram */
+  .pipeline{margin-top:80px;}
+  .pipeline-track{display:flex;align-items:center;justify-content:space-between;position:relative;padding:0 4px;}
+  .pipeline-track::before{
+    content:'';position:absolute;top:22px;left:22px;right:22px;height:2px;
+    background:linear-gradient(90deg,var(--copper),var(--teal),var(--copper));
+    background-size:200% 100%;animation:flow 3s linear infinite;opacity:0.5;
+  }
+  @keyframes flow{to{background-position:-200% 0;}}
+  .pipe-node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;}
+  .pipe-dot{width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--copper);}
+  .pipe-label{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);text-align:center;letter-spacing:0.04em;}
+  @media (max-width:640px){.pipe-label{display:none;}}
+
+  /* about / profile */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .profile-text p{color:var(--text-dim);margin-bottom:16px;}
+  .profile-text strong{color:var(--text);}
+  .lang-row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+  .lang-chip{font-family:var(--font-mono);font-size:12px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);color:var(--text-dim);}
+
+  .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .stat-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 14px;text-align:center;}
+  .stat-num{font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:var(--copper);}
+  .stat-label{font-size:11.5px;color:var(--text-dim);margin-top:6px;font-family:var(--font-mono);}
+
+  /* skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .skill-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .25s ease,transform .25s ease;}
+  .skill-group:hover{border-color:var(--copper);transform:translateY(-4px);}
+  .skill-group-title{font-family:var(--font-mono);font-size:12px;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-size:12.5px;padding:6px 12px;border-radius:6px;background:var(--bg-2);color:var(--text-dim);border:1px solid var(--line);font-family:var(--font-mono);}
+
+  /* projects */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;}
+  .project-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;display:flex;flex-direction:column;}
+  .project-card:hover{transform:translateY(-6px);border-color:var(--copper);box-shadow:0 24px 50px -26px rgba(41,182,246,0.35);}
+  .project-icon{width:42px;height:42px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:17px;margin-bottom:18px;}
+  .project-title{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-bottom:10px;}
+  .project-desc{color:var(--text-dim);font-size:13.8px;margin-bottom:16px;flex:1;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+  .project-tags span{font-size:11px;font-family:var(--font-mono);color:var(--copper);background:rgba(41,182,246,0.10);padding:4px 9px;border-radius:5px;}
+  .project-links a{font-size:12.5px;font-weight:600;color:var(--text-dim);display:inline-flex;align-items:center;gap:6px;transition:color .2s ease;}
+  .project-links a:hover{color:var(--teal);}
+
+  /* modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(5,8,11,0.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:1200;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;padding:24px;}
+  .modal-overlay.open{opacity:1;visibility:visible;}
+  .modal-box{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);max-width:560px;width:100%;padding:36px;transform:scale(.94);transition:transform .3s ease;max-height:85vh;overflow-y:auto;}
+  .modal-overlay.open .modal-box{transform:scale(1);}
+  .modal-close{float:right;background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;}
+  .modal-close:hover{color:var(--copper);}
+
+  /* experience-as-pipeline */
+  .exp-track{position:relative;padding-left:30px;}
+  .exp-track::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--copper),var(--teal),transparent);}
+  .exp-item{position:relative;margin-bottom:36px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;}
+  .exp-item::before{content:'';position:absolute;left:-30px;top:26px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--copper);}
+  .exp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .exp-role{font-family:var(--font-display);font-weight:600;font-size:1.05rem;}
+  .exp-org{color:var(--text-dim);font-size:13.5px;}
+  .exp-date{font-family:var(--font-mono);color:var(--teal);font-size:12.5px;white-space:nowrap;}
+  .exp-desc{color:var(--text-dim);font-size:13.8px;margin-top:8px;}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:700px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .edu-year{font-family:var(--font-mono);color:var(--copper);font-size:12.5px;margin-bottom:8px;}
+  .edu-title{font-family:var(--font-display);font-weight:600;font-size:1.05rem;margin-bottom:4px;}
+  .edu-org{color:var(--text-dim);font-size:13.5px;}
+
+  /* leadership */
+  .lead-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .lead-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font-size:13.8px;}
+  .lead-role{font-weight:600;margin-bottom:4px;}
+  .lead-org{color:var(--text-dim);font-size:12.8px;font-family:var(--font-mono);}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-list{display:flex;flex-direction:column;gap:16px;}
+  .contact-row{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .25s ease,transform .25s ease;}
+  .contact-row:hover{border-color:var(--copper);transform:translateX(4px);}
+  .contact-row i{width:20px;color:var(--copper);font-size:16px;}
+  .contact-row .label{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);display:block;}
+  .contact-row .value{font-size:14px;}
+
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-size:12px;color:var(--text-dim);margin-bottom:7px;font-family:var(--font-mono);}
+  .form-group input,.form-group textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 15px;color:var(--text);font-family:var(--font-body);font-size:14px;transition:border-color .25s ease;}
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--copper);}
+  .form-status{margin-top:12px;font-size:13px;color:var(--teal);min-height:18px;}
+
+  footer{text-align:center;padding:32px 0;color:var(--text-dim);font-size:12.5px;border-top:1px solid var(--line);font-family:var(--font-mono);}
+
+  #back-to-top{position:fixed;bottom:26px;right:26px;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--copper);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s ease;z-index:800;}
+  #back-to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+  #back-to-top:hover{background:var(--copper);color:#050B14;}
+
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-line">BUILDING PIPELINE <span class="loader-dots"><span></span><span></span><span></span></span></div>
+</div>
+<div id="progress-bar"></div>
+
+<header>
+  <nav>
+    <div class="logo"><b>TP</b>://portfolio</div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link">home</a></li>
+      <li><a href="#profile" class="nav-link">profile</a></li>
+      <li><a href="#skills" class="nav-link">skills</a></li>
+      <li><a href="#projects" class="nav-link">projects</a></li>
+      <li><a href="#experience" class="nav-link">experience</a></li>
+      <li><a href="#education" class="nav-link">education</a></li>
+      <li><a href="#contact" class="nav-link">contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="smoke-glow one"></div>
+  <div class="smoke-glow two"></div>
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <div class="hero-kicker"> Data Analytics Enthusiast | AI Explorer</div>
+        <h1 class="hero-name">Tharanya Pushparaj</h1>
+        <p class="hero-role">BSc (Hons) <strong>Data Science</strong> Undergraduate</p>
+        <p class="hero-desc">Passionate Data Science undergraduate specializing in AI, Machine Learning, Data Analytics, and Cloud Computing. Dedicated to developing intelligent, scalable, and impactful software solutions through continuous learning and innovation</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary" data-ripple><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+          <a href="#contact" class="btn btn-ghost" data-ripple><i class="fa-solid fa-message"></i> Contact Me</a>
+          <a href="Tharanya_Pushparaj_Resume.pdf" class="btn btn-ghost" data-ripple download><i class="fa-solid fa-download"></i> Resume</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo"><img src="Image proffesional.jpg" alt="Portrait of Tharanya Pushparaj"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline reveal">
+      <div class="pipeline-track">
+        <div class="pipe-node"><div class="pipe-dot"><i class="fa-solid fa-database"></i></div><div class="pipe-label">INGEST<br>hardware &amp; data</div></div>
+        <div class="pipe-node"><div class="pipe-dot"><i class="fa-solid fa-broom"></i></div><div class="pipe-label">PROCESS<br>EDA &amp; features</div></div>
+        <div class="pipe-node"><div class="pipe-dot"><i class="fa-solid fa-brain"></i></div><div class="pipe-label">TRAIN<br>ML &amp; DL models</div></div>
+        <div class="pipe-node"><div class="pipe-dot"><i class="fa-solid fa-rocket"></i></div><div class="pipe-label">DEPLOY<br>APIs &amp; apps</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="section" style="background:var(--bg-2);">
+  <div class="container">
+    <div class="stage-tag"><i class="fa-solid fa-circle"></i> stage 01</div>
+    <h2 class="section-title reveal">Profile</h2>
+    <div class="about-grid">
+      <div class="profile-text reveal-left">
+        <p>Motivated and detail-oriented Data Science undergraduate with hands-on experience across <strong>hardware-software integration</strong>, machine learning pipelines, MLOps, and cloud-based application development.</p>
+        <p>Strong foundation in Python, data analysis, and full-stack development, combined with teamwork, communication, and project management skills built through academic and industry projects.</p>
+        <div class="lang-row">
+          <span class="lang-chip">Sinhala</span>
+          <span class="lang-chip">English</span>
+          <span class="lang-chip">Tamil</span>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="stat-strip">
+          <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">PROJECTS</div></div>
+          <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">INTERNSHIPS</div></div>
+          <div class="stat-card"><div class="stat-num">20+</div><div class="stat-label">TECH TOOLS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="stage-tag"><i class="fa-solid fa-circle"></i> stage 02</div>
+    <h2 class="section-title reveal">Skills</h2>
+    <p class="section-sub reveal">Grouped by where they sit in the pipeline — from raw code to shipped product.</p>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming Languages</div>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">R</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Web &amp; App Development</div>
+        <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Flutter</span><span class="tag">Supabase</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Libraries &amp; Frameworks</div>
+        <div class="tag-row"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">Matplotlib</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Data Science &amp; AI</div>
+        <div class="tag-row"><span class="tag">Data Preprocessing</span><span class="tag">EDA</span><span class="tag">Data Visualization</span><span class="tag">Machine Learning</span><span class="tag">NLP</span><span class="tag">Deep Learning</span><span class="tag">MLOps</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Tools &amp; Platforms</div>
+        <div class="tag-row"><span class="tag">Power BI</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Google Colab</span><span class="tag">VMware</span><span class="tag">AWS</span><span class="tag">FastAPI</span><span class="tag">Google Sheets API</span><span class="tag">Figma</span><span class="tag">AutoCAD</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Core Competencies</div>
+        <div class="tag-row"><span class="tag">Leadership</span><span class="tag">Critical Thinking</span><span class="tag">Management</span><span class="tag">Teamwork</span><span class="tag">Time Management</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section" style="background:var(--bg-2);">
+  <div class="container">
+    <div class="stage-tag"><i class="fa-solid fa-circle"></i> stage 03</div>
+    <h2 class="section-title reveal">Projects</h2>
+    <p class="section-sub reveal">Five builds spanning hardware, MLOps, deep learning research, and mobile AI.</p>
+    <div class="projects-grid">
+
+      <div class="project-card reveal" data-modal="churn">
+        <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="project-title">Customer Churn Prediction</div>
+        <p class="project-desc">End-to-end MLOps pipeline for telecom churn — data versioning, experiment tracking, orchestration, and automated deployment.</p>
+        <div class="project-tags"><span>Python</span><span>MLflow</span><span>Airflow</span><span>Docker</span><span>FastAPI</span></div>
+        <div class="project-links"><a href="https://github.com/Tharanya06/Customer-Churn-Prediction" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View repository</a></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="kamatha">
+        <div class="project-icon"><i class="fa-solid fa-seedling"></i></div>
+        <div class="project-title">Kamatha — Smart Agriculture Platform</div>
+        <p class="project-desc">Cloud-based platform with AI-assisted crop disease detection, real-time monitoring, and smart irrigation recommendations.</p>
+        <div class="project-tags"><span>HTML/CSS/JS</span><span>PHP</span><span>MySQL</span><span>AWS</span></div>
+        <div class="project-links"><a href="https://github.com/Tharanya06" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="rfid">
+        <div class="project-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+        <div class="project-title">RFID-Based Attendance System</div>
+        <p class="project-desc">A physical RFID device for tap-to-log attendance, syncing live to Google Sheets with a secure admin login for lecturers.</p>
+        <div class="project-tags"><span>ESP32</span><span>RFID RC522</span><span>Arduino IDE</span><span>Apps Script</span></div>
+        <div class="project-links"><a href="https://github.com/Tharanya06" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="fake">
+        <div class="project-icon"><i class="fa-solid fa-user-secret"></i></div>
+        <div class="project-title">Fake Engagement Detection</div>
+        <p class="project-desc">Research project detecting inauthentic likes, comments, and followers across five major social platforms.</p>
+        <div class="project-tags"><span>XGBoost</span><span>LSTM/GRU</span><span>Transformers</span><span>GNN</span></div>
+        <div class="project-links"><a href="https://github.com/Tharanya06" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="qlora">
+        <div class="project-icon"><i class="fa-solid fa-comments-dollar"></i></div>
+        <div class="project-title">QLoRA + RAG Financial Assistant</div>
+        <p class="project-desc">Research proposal for a privacy-preserving mobile assistant fine-tuning Mistral 7B with QLoRA and RAG for financial Q&amp;A.</p>
+        <div class="project-tags"><span>Mistral 7B</span><span>QLoRA</span><span>RAG</span><span>Flutter</span><span>pgvector</span></div>
+        <div class="project-links"><a href="https://github.com/Tharanya06" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="stage-tag"><i class="fa-solid fa-circle"></i> stage 04</div>
+    <h2 class="section-title reveal">Experience</h2>
+    <p class="section-sub reveal">Three roles, each feeding into the next — from customer data to technical drafting.</p>
+    <div class="exp-track">
+      <div class="exp-item reveal-left">
+        <div class="exp-head"><div><div class="exp-role">Trainee Draughtsman</div><div class="exp-org">ASDC (Pvt) Ltd</div></div><div class="exp-date">Aug 2023 – Nov 2023</div></div>
+        <p class="exp-desc">Created detailed technical drawings for construction and engineering projects, developing CAD, blueprint-reading, and documentation skills.</p>
+      </div>
+      <div class="exp-item reveal-right">
+        <div class="exp-head"><div><div class="exp-role">Trainee Draughtsman</div><div class="exp-org">Batticaloa District Secretariat</div></div><div class="exp-date">Feb 2023 – Jul 2023</div></div>
+        <p class="exp-desc">Drafted technical drawings for the new Secretariat office using AutoCAD, collaborating with senior draughtsmen and conducting site visits.</p>
+      </div>
+      <div class="exp-item reveal-left">
+        <div class="exp-head"><div><div class="exp-role">Data Entry Operator</div><div class="exp-org">SLT Mobitel Pvt. Ltd</div></div><div class="exp-date">May 2021 – Dec 2021</div></div>
+        <p class="exp-desc">Handled inbound and outbound customer service calls and maintained large volumes of customer and business data with a focus on accuracy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section" style="background:var(--bg-2);">
+  <div class="container">
+    <div class="stage-tag"><i class="fa-solid fa-circle"></i> stage 05</div>
+    <h2 class="section-title reveal">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal-left">
+        <div class="edu-year">2023 – 2027</div>
+        <div class="edu-title">BSc (Hons) in Data Science</div>
+        <div class="edu-org">Sri Lanka Technology Campus</div>
+      </div>
+      <div class="edu-card reveal-right">
+        <div class="edu-year">2022 – 2023</div>
+        <div class="edu-title">National Certificate in Engineering (Draughtsman)</div>
+        <div class="edu-org">BT / Technical College, Batticaloa</div>
+      </div>
+    </div>
+
+    <div style="margin-top:70px;">
+      <p class="section-sub reveal" style="margin-bottom:24px;">Leadership &amp; extracurricular</p>
+      <div class="lead-list">
+        <div class="lead-card reveal"><div class="lead-role">OGV Lead Board Volunteer</div><div class="lead-org">AIESEC SLTC · 2025 – 2026</div></div>
+        <div class="lead-card reveal"><div class="lead-role">Program &amp; Coordination Team Volunteer</div><div class="lead-org">WIE Day '24</div></div>
+        <div class="lead-card reveal"><div class="lead-role">Program Team Volunteer</div><div class="lead-org">InspiHER{Tech} V3.0</div></div>
+        <div class="lead-card reveal"><div class="lead-role">Promoting Team Volunteer</div><div class="lead-org">Silicon Pulse</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="stage-tag"><i class="fa-solid fa-circle"></i> stage 06</div>
+    <h2 class="section-title reveal">Let's build something</h2>
+    <p class="section-sub reveal">Open to internships and collaborations in data science, ML engineering, and applied AI.</p>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="contact-list">
+          <a class="contact-row" href="mailto:tharanyapushparaj34@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <div><span class="label">EMAIL</span><span class="value">tharanyapushparaj34@gmail.com</span></div>
+          </a>
+          <a class="contact-row" href="tel:+94779943480">
+            <i class="fa-solid fa-phone"></i>
+            <div><span class="label">PHONE</span><span class="value">+94 77 994 3480</span></div>
+          </a>
+          <a class="contact-row" href="https://linkedin.com/in/tharanya-pushparaj" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <div><span class="label">LINKEDIN</span><span class="value">linkedin.com/in/tharanya-pushparaj</span></div>
+          </a>
+          <a class="contact-row" href="https://github.com/Tharanya06" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i>
+            <div><span class="label">GITHUB</span><span class="value">github.com/Tharanya06</span></div>
+          </a>
+        </div>
+      </div>
+      <form class="reveal-right" id="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" required placeholder="What are you working on?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" data-ripple><i class="fa-solid fa-paper-plane"></i> Send</button>
+        <div class="form-status" id="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Tharanya Pushparaj — Built with HTML, CSS &amp; JavaScript.</footer>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 450);
+});
+
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / h * 100) + '%';
+});
+
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
+
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 140) current = sec.id; });
+  navItems.forEach(item => item.classList.toggle('active', item.getAttribute('href') === '#' + current));
+});
+
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 500));
+backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+const projectData = {
+  churn: { title:'Customer Churn Prediction — End-to-End MLOps Pipeline', tags:'Python · Git · DVC · MLflow · Apache Airflow · DAGsHub · FastAPI · Docker · GitHub Actions · Hugging Face',
+    desc:'Built a complete MLOps pipeline for telecom customer churn prediction, integrating data versioning, experiment tracking, workflow orchestration, and automated deployment. Trained and compared Logistic Regression, Random Forest, and XGBoost classifiers, selecting the best-performing model (ROC-AUC 0.86) for deployment. Deployed a containerized FastAPI REST service on Hugging Face Spaces, orchestrated via Airflow DAGs with CI/CD automation through GitHub Actions.',
+    link:'https://github.com/Tharanya06/Customer-Churn-Prediction' },
+  kamatha: { title:'Kamatha — Cloud-Based Smart Agriculture Platform', tags:'HTML · CSS · JavaScript · PHP · MySQL · AWS',
+    desc:'Developed a cloud-based smart agriculture platform featuring AI-assisted crop disease detection, real-time crop monitoring, cloud data management, and smart irrigation recommendations.',
+    link:'https://github.com/Tharanya06' },
+  rfid: { title:'RFID-Based Attendance System', tags:'ESP32 · RFID RC522 · Arduino IDE · Google Sheets API · Google Apps Script',
+    desc:'Designed and built a physical RFID-based attendance device enabling students to tap ID cards for real-time, tamper-resistant attendance logging, replacing an unreliable QR-code system. Integrated the device with Google Sheets via Apps Script to auto-create and update per-session attendance records with timestamps, plus a secure login interface for lecturers/admins, built through iterative Agile sprints.',
+    link:'https://github.com/Tharanya06' },
+  fake: { title:'Fake Engagement Detection Across Social Media Platforms', tags:'Python · Random Forest · SVM · XGBoost · LSTM/GRU · Transformers (DistilBERT/RoBERTa) · Graph Neural Networks',
+    desc:'Contributed to a deep learning research project detecting inauthentic likes, comments, followers, and views across Facebook, Instagram, TikTok, Twitter/X, and YouTube. Conducted literature review and cross-platform dataset analysis (TwiBot-22, Instagram fake account datasets, SMM panel data) to design a hybrid ML/DL detection framework.',
+    link:'https://github.com/Tharanya06' },
+  qlora: { title:'QLoRA + RAG Personal Financial Statement Assistant (Research Proposal)', tags:'Mistral 7B · QLoRA · RAG · FinBERT · Flutter · Supabase · FastAPI · pgvector',
+    desc:'Co-authored a research proposal for a privacy-preserving mobile assistant that fine-tunes a quantized Mistral 7B model with QLoRA and augments it with a Retrieval-Augmented Generation pipeline for personal financial document Q&A. Designed an evaluation methodology comparing base, QLoRA-only, RAG-only, and combined configurations using FinanceBench, ROUGE-L, and BERTScore metrics.',
+    link:'https://github.com/Tharanya06' }
+};
+const modalOverlay = document.getElementById('modal-overlay');
+const modalContent = document.getElementById('modal-content');
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const p = projectData[card.getAttribute('data-modal')];
+    modalContent.innerHTML = `
+      <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:10px;">${p.title}</h3>
+      <div style="font-family:var(--font-mono);color:var(--teal);font-size:12px;margin-bottom:16px;">${p.tags}</div>
+      <p style="color:var(--text-dim);margin-bottom:22px;font-size:14.5px;">${p.desc}</p>
+      <a href="${p.link}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-brands fa-github"></i> View on GitHub</a>`;
+    modalOverlay.classList.add('open');
+  });
+});
+document.getElementById('modal-close').addEventListener('click', () => modalOverlay.classList.remove('open'));
+modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modalOverlay.classList.remove('open'); });
+
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', function(e){
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = (e.clientX - rect.left) + 'px';
+    ripple.style.top = (e.clientY - rect.top) + 'px';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+  const subject = encodeURIComponent('Portfolio inquiry from ' + name);
+  const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+  window.location.href = `mailto:tharanyapushparaj34@gmail.com?subject=${subject}&body=${body}`;
+  document.getElementById('form-status').textContent = 'Opening your email client...';
+  this.reset();
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
